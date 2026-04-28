@@ -1,19 +1,11 @@
-from Smartphone import Smartphone
-from Notebook import Notebook
+from Pagamento import Pagamento
+from PagamentoCartao import PagamentoCartao
+from PagamentoPix import PagamentoPix
 
 #testando
+pagamentos = [PagamentoCartao(), PagamentoPix()]
 
-#Smartphone
-class DispositivoHibrido1(Smartphone, Notebook):
-    pass
-
-#Notebook
-class DispositivoHibrido2(Notebook, Smartphone):
-    pass
+for pagamento in pagamentos:
+    pagamento.processar()
 
 
-hibrido_1 = DispositivoHibrido1()
-hibrido_1.conectar_internet()  #Conectando via 5G
-
-hibrido_2 = DispositivoHibrido2()
-hibrido_2.conectar_internet()  #Conectando via Wi-Fi
